@@ -3,3 +3,7 @@ jiwer>=4.0
 pyannote.metrics>=4.0
 num2words
 pytest
+matplotlib
+numpy
+pillow
+pytesseract
