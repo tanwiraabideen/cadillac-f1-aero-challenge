@@ -127,3 +127,4 @@ task3/   detect_deixis.py, make_label_sheet.py, label_helper.py, evaluate.py, im
 - I used Claude (Anthropic) as an assistant for explanations and code drafts. Design decisions and all Task 3 hand labels are my own. The session logs are submitted with this work.
 - **Data:** AMI Meeting Corpus (Carletta et al., 2005), CC BY 4.0. Only ES2002a–d were used.
 - **Tools:** ElevenLabs Scribe, jiwer, pyannote.metrics, Tesseract OCR, SoX.
+- **Session** logs: ai_logs/
