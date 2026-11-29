@@ -10,7 +10,8 @@ For each row you haven't labelled yet, it:
 
 Keys at the category prompt:  r = replay audio,  s = skip row,  q = save and quit
 
-    python task3/label_helper.py
+    python task3/label_helper.py                      # labels.csv
+    python task3/label_helper.py task3/relabel.csv    # the self-consistency sheet
 """
 import csv
 import subprocess
@@ -18,7 +19,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LABELS = ROOT / "task3" / "labels.csv"
+# Label file: task3/labels.csv by default, or another file given on the command line
+# (e.g. task3/relabel.csv for the self-consistency check).
+LABELS = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "task3" / "labels.csv"
 AUDIO = ROOT / "data" / "amicorpus" / "{m}" / "audio" / "{m}.Mix-Headset.wav"
 SLIDES = ROOT / "data" / "amicorpus" / "{m}" / "slidesBackUp" / "{f}"
 TRANSCRIPT = ROOT / "task1" / "outputs" / "transcripts" / "{m}__scribe_v2.csv"

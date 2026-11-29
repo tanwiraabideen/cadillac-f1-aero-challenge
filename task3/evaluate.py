@@ -5,15 +5,19 @@ Baseline: a pointing phrase refers to whatever was on screen when the word was
 said (the capture in the row's slide_id; no capture = no answer).
 
 Scoring rule:
-  A prediction is correct when the label says the phrase refers to a capture
-  (category screen_whole or screen_item) AND the predicted capture is that
-  capture (target_capture). Pointing at the right screen counts as correct even
+  A prediction is correct when
+    - the label says the phrase refers to a capture (screen_whole / screen_item)
+      AND the predicted capture is that capture (target_capture), or
+    - the label says it refers to something that is NOT on screen (spoken,
+      no_referent, physical_object, whiteboard, room_or_people) AND the
+      predictor answered NOT_SCREEN.
+  Rows labelled 'unclear' are always counted wrong (there is no right answer). Pointing at the right screen counts as correct even
   for screen_item, where the speaker meant one part of it: the baseline only
   works at the level of whole screens, and the report shows how many such cases
   there are.
 
-  "No answer" (no capture on screen) is counted as wrong, because the phrase
-  still needed resolving.
+  "No answer" (None) is counted as wrong, because the phrase still needed
+  resolving. The baseline never says NOT_SCREEN, so its score is unchanged.
 
 Every wrong answer gets one reason, so the report explains WHY it fails, not
 just how often.
@@ -30,12 +34,18 @@ LABELS = HERE / "labels.csv"
 OUT = HERE / "outputs" / "baseline_results.csv"
 
 SCREEN = {"screen_whole", "screen_item"}
+NOT_SCREEN = "NOT_SCREEN"
 VISIBLE_NOT_SCREEN = {"physical_object", "whiteboard", "room_or_people"}
 
 
 def predict_baseline(row):
     """Whatever capture was on screen when the word was said, or None."""
     return row["slide_id"] or None
+
+
+def predict_always_not_screen(row):
+    """A trivial rule, reported so the improvement can be judged against it."""
+    return NOT_SCREEN
 
 
 def failure_reason(row, prediction):
@@ -45,6 +55,10 @@ def failure_reason(row, prediction):
         return ""
     if cat == "unclear":
         return "label unclear"
+    if cat not in SCREEN and prediction == NOT_SCREEN:
+        return ""
+    if prediction == NOT_SCREEN:
+        return "said 'not on screen' but it was on screen"
     if prediction is None:
         if row["shown_not_captured"] == "yes":
             return "no capture: referent was on screen but not captured"
@@ -91,12 +105,14 @@ def evaluate(predict, name="baseline", out=OUT, verbose=True):
         print(accuracy_line("excluding low-confidence labels", [r for r in rows if r["confidence"] != "low"]))
         print(accuracy_line("when something was captured", [r for r in rows if r["screen_status"] == "captured"]))
         print(accuracy_line("when nothing was captured", [r for r in rows if r["screen_status"] != "captured"]))
-        print(accuracy_line("when the label says 'on a screen'", [r for r in rows if r["category"] in SCREEN]))
+        print(accuracy_line("screen phrases resolved to the right capture", [r for r in rows if r["category"] in SCREEN]))
+        print(accuracy_line("non-screen phrases correctly called 'not screen'",
+                            [r for r in rows if r["category"] not in SCREEN and r["category"] != "unclear"]))
 
         print("\nWhat the phrases referred to (your labels):")
         for cat, n in Counter(r["category"] for r in rows).most_common():
             right = sum(1 for r in rows if r["category"] == cat and r["correct"])
-            print(f"  {cat:<18} {n:3d}   baseline right on {right}")
+            print(f"  {cat:<18} {n:3d}   {name} right on {right}")
 
         print("\nWhy it was wrong:")
         for reason, n in Counter(r["failure_reason"] for r in rows if not r["correct"]).most_common():
@@ -120,4 +136,6 @@ def evaluate(predict, name="baseline", out=OUT, verbose=True):
 
 
 if __name__ == "__main__":
-    evaluate(predict_baseline)
+    evaluate(predict_baseline, "baseline: whatever was on screen")
+    evaluate(predict_always_not_screen, "trivial: always 'not on screen'",
+             out=HERE / "outputs" / "always_not_screen_results.csv")

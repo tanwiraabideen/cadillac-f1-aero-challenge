@@ -1,0 +1,11 @@
+id,meeting,time,mm:ss,speaker,word,context,screen_status,content_type,slide_id,image_file,category,referent,target_capture,shown_not_captured,confidence,notes,would_resolve
+ES2002a_0031,ES2002a,430.31,7:10,speaker_0,this,he chases his tail as well. [This] is quite amusing. Um- Is he,no capture,,,,spoken,they are talking about a dog,,no,high,,nothing needed
+ES2002a_0037,ES2002a,484.79,8:04,speaker_0,this,"Um, so we're gonna be selling [this] on an international scale. And, uh,",no capture,,,,spoken,talking about sales,,no,high,,nothing needed
+ES2002a_0054,ES2002a,725.75,12:05,speaker_1,that,"other background information on, like, how [that] compares to other- No, actually ...",no capture,,,,spoken,referring to suggestions,,no,medium,,video/gesture
+ES2002a_0065,ES2002a,920.92,15:20,speaker_0,that,"beep. Yeah. They're... I mean, is [that] something we'd want to include, do",captured,slide,ES2002a_s01,808.31__911.94.jpg,spoken,referring to another product,,no,high,,nothing needed
+ES2002b_0087,ES2002b,779.08,12:59,speaker_0,here,"Yeah, you wanna? Um. Oh, oh, [here] we go. Yeah. Okay, great. There",no capture,,,,no_referent,not referring tp anything,,no,medium,,screen capture
+ES2002b_0135,ES2002b,1051.96,17:31,speaker_2,these,"I find a lot of TVs [these] days, something really nice about them",no capture,,,,no_referent,,,no,high,,nothing needed
+ES2002b_0286,ES2002b,1954.45,32:34,speaker_3,this,"things into, like, if we want [this] feature, let's throw it into there.",no capture,,,,unclear,"could be about something physics, something on screen, or even just an idea",,yes,low,,screen capture
+ES2002c_0249,ES2002c,1987.50,33:07,speaker_2,here,"that's what energy is referring to [here.] Chip on print, is that... That's",no capture,,,,unclear,seems like they're referring to presentation on screen but there's no screen capture,,yes,low,,screen capture
+ES2002c_0321,ES2002c,2395.90,39:55,speaker_0,this,"to be left. It's your... Ah. [This] is a real hassle, the... Oops.",no capture,,,,unclear,referring to technical difficulties,,no,medium,,video/gesture
+ES2002d_0056,ES2002d,410.75,6:50,speaker_0,this,"the, the Excel sheet and price [this] thing and see if we need",no capture,,,,screen_whole,referring to excel sheet,,yes,low,,screen capture
